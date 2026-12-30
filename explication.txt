@@ -1,0 +1,100 @@
+
+Développement
+Développez le back-end d'un site de notation de livres
+60 heures
+Qu’allez-vous apprendre dans ce projet ?
+
+Ce projet vous amène à développer le back-end d'un site de notation de livres. 
+
+Votre rôle sera de créer un serveur avec Express et de le connecter à une base de données MongoDB. Cela impliquera la mise en place de la structure du serveur et la gestion de la communication entre le serveur et la base de données.
+
+Vous développerez les modèles de données et implémenterez des opérations CRUD (Créer, Lire, Mettre à jour, Supprimer) pour la gestion des livres et des notations. Cela nécessitera une attention particulière à la sécurité des données et à leur stockage sécurisé.
+
+Vous devrez implémenter un système d'authentification sécurisé pour les utilisateurs du site. 
+
+Le projet comprendra également la gestion du téléchargement et de l'optimisation des images, ainsi que l'ajout de fonctionnalités pour noter les livres et calculer la note moyenne.
+
+Vous respecterez les bonnes pratiques du Green Code pour réduire l'empreinte écologique du site.
+
+Pour compléter le projet, vous utiliserez Mongoose pour modéliser les données MongoDB, et vous suivrez une architecture MVC (Modèle-Vue-Contrôleur) pour structurer votre application.
+En quoi ces compétences seront-elles importantes pour votre carrière ? 
+
+Le développement back-end, en particulier avec Node.js, Express, et MongoDB, est essentiel pour créer des applications web modernes et performantes. 
+
+La maîtrise des opérations CRUD, de la sécurité des données, et de l'authentification sont des compétences clés pour tout développeur back-end. 
+
+De plus, l'expérience avec l'architecture MVC et la création d'API RESTful vous préparera à travailler sur des applications web full-stack complexes.
+
+Avant de démarrer ce projet, nous vous conseillons de :
+
+    Lire toutes les sections du projet et les documents liés
+    Prendre des notes sur ce que vous avez compris
+    Consulter les étapes pour vous guider 
+    Préparer une liste de questions pour votre première session de mentorat.
+
+ 
+spécifications 
+Spécifications fonctionnelles et
+techniques du site Mon Vieux
+Grimoire
+Contexte
+Les librairies “Au Vieux Grimoire“ comptent de nombreux clients
+passionnés. L’objectif du site “Mon Vieux Grimoire” est de donner la
+possibilité aux lecteurs de créer des livres, de les noter et de consulter les
+livres existants ainsi que leurs notes.
+Architecture générale
+L’application web sera composée de 4 pages :
+● une page pour permettre l’inscription / la connexion des utilisateurs ;
+● une page d’accueil présentant les livres déjà ajoutés par les
+utilisateurs (visible en étant connecté ou non) ;
+● une page “livre” présentant toutes les informations sur un livre
+proposé (visible en étant connecté ou non) ;
+● une page permettant aux utilisateurs d’ajouter de nouveaux livres à
+la plateforme (visible seulement aux utilisateurs connectés).
+Informations complémentaires
+Page connexion/inscription
+Cette page est assez simple ; elle doit contenir :
+● deux champs de saisie : un champ “mail” et un champ “mot de
+passe” ;
+● deux boutons : un bouton “inscription” et un bouton “connexion”.
+Cette page ne contient rien d’autre, pas même le header ou le footer.
+Header
+Dans le header, nous devons retrouver le logo de l’entreprise, ainsi qu’un
+menu.
+Ce menu doit présenter les liens suivants :
+● “Accueil” : dirige vers la page d’accueil ;
+● “Créer un livre” : dirige vers la page de création d’un livre ;
+● “Déconnexion” : celui-ci doit permettre à l’utilisateur de se
+déconnecter de la plateforme, avant d’être redirigé sur la page de
+connexion/inscription.
+Nous retrouverons le header dans toutes les pages, mis à part la page de
+connexion/inscription.
+Footer
+Dans le footer, nous devons retrouver l’adresse, le numéro de téléphone, un
+visuel d’une carte, ainsi que le copyright.
+Nous retrouverons le footer dans toutes les pages, mis à part la page de
+connexion/inscription.
+Page d’accueil
+La page d’accueil doit présenter la liste de l’ensemble des ouvrages ayant
+été ajoutés par les utilisateurs. Cette page est visible par tous les visiteurs,
+qu’ils soient connectés ou non.
+Pour chaque ouvrage doivent apparaître l’image ainsi que le titre de
+celui-ci.
+Dans la première version de la plateforme, il n’y aura pas de pagination.
+Page livre
+Dans cette page, nous allons retrouver l’intégralité des informations
+rattachées à un livre, c'est-à-dire : image, titre, auteur, année, genre et note
+moyenne.
+La note moyenne est une évaluation faite sur 5.
+Un utilisateur devra avoir la possibilité de renseigner une note, entre 0 et
+5 étoiles.
+Cas spécifique : Si l’utilisateur qui consulte un livre est le créateur de
+celui-ci sur la plateforme, cet utilisateur aura 2 boutons supplémentaires à
+sa disposition, un bouton pour supprimer le livre, et un autre pour le
+modifier.
+Page de création de livre
+Dans cette page, les utilisateurs vont avoir la possibilité de créer un livre en
+lui renseignant toutes les informations nécessaires, c'est-à-dire : image
+(champ d’upload d’une image), titre, auteur, année et genre.
+Un bouton de validation / création permettra de confirmer la création du
+livre une fois toutes les informations saisies.

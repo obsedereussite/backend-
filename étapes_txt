@@ -1,0 +1,240 @@
+Étape 1 
+
+Pour cette étape, vous pouvez suivre en détail le cours Passez au Full Stack avec Node.js, Express et MongoDB.
+
+Soyez extrêmement vigilant lorsque vous allez reproduire ce qui est déroulé dans le cours. Il est très très fréquent qu’une toute petite erreur de frappe soit à l’origine du non-fonctionnement du projet.
+
+ 
+
+Un exemple typique d’erreur : dans le cours on parle de “thing”, de “Thing”, de “things”, et de “Things”. Une lettre peut faire toute la différence.
+
+ 
+
+Lors de la mise en place du code présenté dans le cours, prenez bien le temps d’identifier ce qui doit être adapté pour le projet.
+
+ 
+
+Par exemple, dans le cours, on parle de “things”, alors que dans le projet nous traitons de “books” (les livres).
+
+ 
+
+Pensez également au fait que les propriétés associées à une “thing” ne sont pas forcément les mêmes que les propriétés associées à un “book”.
+
+Étape2:créeons un serveur simple
+
+Une fois cette étape terminée, je devrais avoir :
+
+    un environnement de développement installé.
+    un serveur Node fonctionnel.
+
+ 
+
+Recommandations : 
+
+Suivez scrupuleusement la partie 1 du cours. Cette partie va vous permettre :
+
+    de configurer un environnement de développement avec toutes les dépendances requises.
+    de démarrer et d’utiliser un serveur Node pour gérer une première application Express.
+    et de créer de premières routes dans votre application.
+
+
+Étape 3:créeons une api restfull
+
+Une fois cette étape terminée, je devrais avoir :
+
+    une base de données MongoDB installée et connectée à mon application Express.
+    le modèle de données complet sur MongoDB.
+
+ 
+
+Recommandations : 
+
+ 
+
+Suivez scrupuleusement la partie 2 du cours. Cette partie va vous permettre de :
+
+    configurer et connecter une base de données à l’application Express.
+    d’utiliser Mongoose pour créer un modèle de données, afin de faciliter les opérations de la base et l’implémentation des routes CRUD, pour rendre l’application dynamique.
+
+ 
+
+Ressources :
+
+    Partie 2 du cours “Passez au Full Stack avec Node.js, Express et MongoDB”.
+
+étape 4:mettons en place un système d'authentification 
+
+Une fois cette étape terminée, je devrais avoir :
+
+    l’authentification des utilisateurs implémentée et fonctionnelle.
+
+ 
+
+Recommandations : 
+
+Suivez scrupuleusement la partie 3 du cours. Cette partie va vous permettre de :
+
+    stocker les informations utilisateur dans votre base.
+    implémenter le cryptage de mot de passe.
+    créer et envoyer des tokens au front-end pour authentifier les requêtes.
+    ajouter un middleware d'authentification pour sécuriser les routes dans votre API.
+
+ 
+Étape 5:
+Une fois cette étape terminée, je devrais avoir :
+
+    implémenté toutes les fonctionnalités d’affichage, création et modification des livres.
+
+ 
+
+Recommandations : 
+
+    Suivez scrupuleusement la partie 4 du cours. Cette partie va vous permettre d’avoir une base de code solide. 
+    Une fois Multer ajouté, pensez à optimiser les images envoyées par les utilisateurs.
+
+ 
+
+Ressources :
+
+    Partie 4 du cours “Passez au Full Stack avec Node.js, Express et MongoDB”
+    La documentation de Node JS 
+    La documentation d’Express où on peut y retrouver :
+        l’onglet “getting started” pour avoir des informations sur l’installation par exemple, ou bien une FAQ 
+        l’onglet “Guide” pour obtenir des informations à propos du routing, de l’écriture ou l’utilisation de middleware 
+    La documentation de MongoDB
+    Un article de dev.to sur la compression d’images avec un serveur Express, Multer et Sharp
+
+ 
+
+A la fin de cette étape 1 (de 1.1 à 1.4), vous aurez ainsi :
+
+    créé et utilisé le serveur Node pour servir l’application Express connectée à la base de données MongoDB.
+    utilisé Mongoose pour connecter votre serveur à la base de données MongoDB et permettre les opérations du CRUD.
+    implémenté l’authentification sécurisée (token JWT).
+    implémenté la gestion de téléchargement et d’optimisation des images.
+
+étape 5:Gérons le clacul de la note moyenne d'un livre 
+
+Une fois cette étape terminée, je devrais avoir :
+
+    implémenté la fonctionnalité calcul de la moyenne d’un livre.
+    l’application finalisée.
+
+ 
+
+Recommandations : 
+
+    Maintenant qu’il est possible de renseigner la notation d’un livre, il faut s’assurer de tenir à jour sa note moyenne. Pensez à bien recalculer la note moyenne associée au livre après chaque nouvelle note saisie.
+    Cette note moyenne devra être stockée dans la propriété  “averageRating” du modèle “Book”.
+
+
+spécificatiosn des routes 
+Exigence de l’API
+Ce document détaille les besoins de l’API requis pour le bon fonctionnement du front-end.
+Spécification de l’API
+Point d'accès Authentification Corps de la
+requête
+(cas échéant)
+Type de
+réponse
+attendu
+Fonction
+POST /api/auth/signup Non requis { email: string,
+password: string }
+{ message: string } Hachage du mot de passe de l'utilisateur, ajout de
+l'utilisateur à la base de données.
+POST /api/auth/login Non requis { email: string,
+password: string }
+{ userId: string,
+token: string }
+Vérification des informations d'identification de
+l'utilisateur ; renvoie l’_id de l'utilisateur depuis la
+base de données et un token web JSON signé
+(contenant également l'_id de l'utilisateur).
+GET /api/books Non requis - Array of books Renvoie un tableau de tous les livres de la base de
+données.
+GET /api/books/:id Non requis - Single book Renvoie le livre avec l’_id fourni.
+GET /api/books/bestrating Non requis - Array of books Renvoie un tableau des 3 livres de la base de
+données ayant la meilleure note moyenne.
+POST /api/books Requis { book: string,
+image: file }
+{ message: String }
+Verb
+Capture et enregistre l'image, analyse le livre
+transformé en chaîne de caractères, et l'enregistre
+dans la base de données en définissant
+correctement son ImageUrl.
+Initialise la note moyenne du livre à 0 et le rating
+avec un tableau vide. Remarquez que le corps de la
+demande initiale est vide ; lorsque Multer est ajouté,
+il renvoie une chaîne pour le corps de la demande
+en fonction des données soumises avec le fichier.
+PUT /api/books/:id Requis EITHER
+Book as JSON
+OR
+{ book: string,
+image: file }
+{ message: string } Met à jour le livre avec l'_id fourni. Si une image est
+téléchargée, elle est capturée, et l’ImageUrl du livre
+est mise à jour. Si aucun fichier n'est fourni, les
+informations sur le livre se trouvent directement
+dans le corps de la requête (req.body.title,
+req.body.author, etc.). Si un fichier est fourni, le livre
+transformé en chaîne de caractères se trouve dans
+req.body.book. Notez que le corps de la demande
+initiale est vide ; lorsque Multer est ajouté, il renvoie
+une chaîne du corps de la demande basée sur les
+données soumises avec le fichier.
+DELETE /api/books/:id Requis - { message: string } Supprime le livre avec l'_id fourni ainsi que l’image
+associée.
+POST /api/books/:id/rating Requis { userId: String,
+rating: Number }
+Single book Définit la note pour le user ID fourni.
+La note doit être comprise entre 0 et 5.
+L'ID de l'utilisateur et la note doivent être ajoutés au
+tableau "rating" afin de ne pas laisser un utilisateur
+noter deux fois le même livre.
+Il n’est pas possible de modifier une note.
+La note moyenne "averageRating" doit être tenue à
+jour, et le livre renvoyé en réponse de la requête.
+API Errors
+Les erreurs éventuelles doivent être renvoyées telles qu'elles sont produites, sans modification ni ajout. Si
+nécessaire, utilisez une nouvelle Error().
+API Routes
+Toutes les routes pour les livres doivent disposer d’une autorisation (le token est envoyé par le front-end avec
+l'en-tête d’autorisation « Bearer »). Avant qu’un utilisateur puisse apporter des modifications à la route livre (book),
+le code doit vérifier si le user ID actuel correspond au user ID du livre. Si le user ID ne correspond pas, renvoyer
+« 403: unauthorized request ». Cela permet de s'assurer que seul le propriétaire d’un livre puisse apporter des
+modifications à celui-ci.
+Models
+User {
+email : String - adresse e-mail de l’utilisateur [unique]
+password : String - mot de passe haché de l’utilisateur
+}
+Book {
+userId : String - identifiant MongoDB unique de l'utilisateur qui a créé le livre
+title : String - titre du livre
+author : String - auteur du livre
+imageUrl : String - illustration/couverture du livre
+year: Number - année de publication du livre
+genre: String - genre du livre
+ratings : [
+{
+userId : String - identifiant MongoDB unique de l'utilisateur qui a noté le livre
+grade : Number - note donnée à un livre
+}
+] - notes données à un livre
+averageRating : Number - note moyenne du livre
+}
+Sécurité
+● Le mot de passe de l'utilisateur doit être haché.
+● L'authentification doit être renforcée sur toutes les routes livre (book) requises.
+● Les adresses électroniques dans la base de données sont uniques, et un plugin Mongoose approprié est
+utilisé pour garantir leur unicité et signaler les erreurs.
+● La sécurité de la base de données MongoDB (à partir d'un service tel que MongoDB Atlas) ne doit pas
+empêcher l'application de se lancer sur la machine d'un utilisateur.
+● Les erreurs issues de la base de données doivent être remontées.
+
+Nom	C'est quoi ?	Utilisation
+mongoose.connect	une fonction : l'action de se connecter	mongoose.connect(adresse)
+mongoose.connection	un objet : la connexion obtenue	mongoose.connection.name
